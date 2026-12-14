@@ -191,6 +191,13 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
+# The web server serves /media/ straight from disk as a different user than
+# Django, so everything Django writes there must be readable by others, even
+# if the app runs with a strict umask. (Thumbnails get the same treatment in
+# gallery/images.py.) Otherwise the browser gets 403 Forbidden.
+FILE_UPLOAD_PERMISSIONS = 0o644
+FILE_UPLOAD_DIRECTORY_PERMISSIONS = 0o755
+
 # Uploaded images and zips are committed and pushed to GitHub automatically.
 # Set GIT_AUTO_PUSH=0 in the environment to turn this off (e.g. while testing).
 GIT_AUTO_PUSH = os.environ.get("GIT_AUTO_PUSH", "1") == "1"

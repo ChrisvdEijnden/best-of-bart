@@ -25,14 +25,14 @@
         {% if item.tiktok_url %}
         <!-- Same destination as the button, so hidden from screen readers and the tab order. -->
         <a class="lesson-media popup-media" href="{{ item.tiktok_url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-            <img src="{{ item.thumbnail_url }}" alt="" width="720" height="1008">
+            <img src="{{ item.thumbnail_url }}" onerror="this.onerror=null;this.src='{{ item.image.url|escapejs }}'" alt="" width="720" height="1008">
             <span class="play-badge">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>
             </span>
         </a>
         {% else %}
         <div class="lesson-media">
-            <img src="{{ item.thumbnail_url }}" alt="" width="720" height="1008">
+            <img src="{{ item.thumbnail_url }}" onerror="this.onerror=null;this.src='{{ item.image.url|escapejs }}'" alt="" width="720" height="1008">
         </div>
         {% endif %}
 
